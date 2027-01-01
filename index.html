@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Everett Morats</title>
+<meta name="description" content="Engineering portfolio of Everett Morats: power electronics, power systems, controls and embedded projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--hd:Overpass,"Segoe UI",sans-serif;--bd:Overpass,"Segoe UI",sans-serif;
+--bg:#eaf7ee;--ink:#1d2421;--soft:#55625b;--line:#d3e2d8;--panel:#fff;--tint:#f2f8f3;--red:#0b7a4f;--mute:#98aba0;--deep:#c4ecd2;--lamp:#ffb52e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--bd);overflow-x:clip}
+h1,h2,h3,h4{font-family:var(--hd);font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.5vw,46px)}h3{font-size:clamp(27px,3.4vw,38px)}h4{font-size:21px}
+p{margin:0;max-width:66ch}a{color:var(--red);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+img{max-width:100%;display:block}
+.band{padding:clamp(44px,6vw,84px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+
+nav{display:flex;flex-wrap:wrap;gap:0 24px;padding:12px max(5vw,16px);position:relative;z-index:2;justify-content:flex-end}
+nav a{text-decoration:none;font-weight:600;min-height:44px;display:flex;align-items:center}nav a:hover{text-decoration:underline}
+.filter{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+button{font:600 16px var(--bd);min-height:44px;padding:0 18px;border:2px solid var(--mute);background:none;color:var(--ink);border-radius:4px;cursor:pointer}
+button[aria-pressed=true],button[aria-checked=true]{background:var(--red);border-color:var(--red);color:#fff}
+.proj{border-top:2px solid var(--ink);padding-top:28px;margin-top:clamp(44px,6vw,76px);display:grid;gap:28px clamp(28px,5vw,64px);grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
+.proj[hidden]{display:none}
+.proj>.full{grid-column:1/-1}
+.meta{color:var(--soft);font-size:16px;margin-top:8px}
+.text{display:grid;gap:14px;align-content:start}
+.text strong{font-weight:600}
+figure{margin:0}figcaption,.note{font-size:15px;color:var(--soft);margin-top:10px}
+.fig{background:var(--tint);padding:clamp(16px,2.4vw,28px);border-radius:6px;align-self:start}
+.fig h4{margin-bottom:14px}
+.big{display:flex;flex-wrap:wrap;gap:14px 36px;margin:0}.big div{display:flex;flex-direction:column-reverse}
+.big dd{margin:0;font:700 clamp(32px,4vw,44px)/1 var(--hd)}.big dt{font-size:15px;color:var(--soft);margin-top:4px}
+svg{display:block;width:100%}svg text{font-family:var(--bd);fill:var(--ink)}
+#eff{height:270px}
+.stack{display:grid;gap:20px;align-content:start}
+.step{display:grid;grid-template-columns:5em 1fr 6.6em;gap:10px;align-items:center;font-size:15px}.step span:last-child{text-align:right;white-space:nowrap}
+.lane{position:relative;height:38px}.lane>*{position:absolute}.lane u{inset-block:0;background:var(--line);opacity:.6}.lane s{inset-block:0;width:2px;background:var(--mute)}.lane i{top:12px;height:14px;border-radius:4px;background:var(--red)}
+.pages,.shots{margin-top:14px}.pages{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.pages img{display:block;width:100%;height:auto;border-radius:4px}.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px;margin-top:14px}.gap{margin-top:26px}#flyback .gap img{width:100%;border-radius:6px}#ninebus img{width:100%;border:1px solid var(--line);border-radius:4px}
+.zoom{display:block;width:100%;min-height:0;padding:0;border:0;border-radius:4px;cursor:zoom-in}dialog{border:0;padding:0;margin:auto;max-width:96vw;max-height:94vh;overflow:auto;background:#fff;border-radius:8px}dialog::backdrop{background:#000a}dialog img{max-width:none;width:max(92vw,900px)}dialog.tall img{width:min(92vw,900px)}dialog.photo img{width:auto;max-width:92vw;max-height:78vh}dialog button{position:sticky;top:8px;left:8px;margin:8px;background:#fff;z-index:1}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.shots img{width:100%;height:clamp(200px,27vw,320px);object-fit:cover;border-radius:4px}
+.two{display:grid;gap:26px clamp(28px,5vw,64px);grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.demo{display:flex;flex-wrap:wrap;gap:22px;align-items:center}.demo svg{width:130px;flex:none}.demo>div{flex:1 1 200px;display:grid;gap:10px;justify-items:start}
+.demo output{font-variant-numeric:tabular-nums}
+.led{fill:var(--line);stroke:var(--mute)}.led.lit{fill:var(--red);stroke:var(--red)}
+
+.tint{background:var(--tint)}
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:8px 40px;padding:24px 0;border-top:1px solid var(--line)}
+.job:first-of-type{margin-top:26px}.job ul{margin:0;padding-left:1.1em;max-width:68ch}.job li+li{margin-top:6px}
+.skills{display:grid;gap:30px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:28px}
+.skills p{margin-top:8px}
+footer{background:var(--deep)}footer a{color:var(--ink);overflow-wrap:anywhere}
+footer .links{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:22px;font-size:clamp(18px,2.2vw,23px);font-weight:600}
+@media(max-width:720px){.pages{grid-template-columns:1fr;gap:24px}.shots{grid-template-columns:1fr 1fr}.job{grid-template-columns:1fr}nav{justify-content:flex-start;gap:0 20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1,h2,h3{font-weight:800;letter-spacing:-.015em}h3{font-size:clamp(25px,3vw,34px);line-height:1.15}.big dd{font-weight:800}
+header a{color:var(--ink)}
+.hero{max-width:1180px;margin:auto;padding:clamp(28px,5vw,72px) 0 clamp(12px,2vw,28px)}header{padding-inline:max(5vw,16px)}nav{padding-inline:0;max-width:1180px;margin:auto}
+h1{font-size:clamp(50px,9vw,124px);line-height:.95}.hero>div>p{font-size:clamp(19px,2.1vw,25px);line-height:1.45;margin-top:24px;max-width:36em}
+.board{background:var(--tint);align-self:start;border-radius:14px;padding:clamp(14px,2vw,24px);box-shadow:inset 0 0 0 1px var(--line)}
+.board h4{margin-bottom:14px}.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#b7c7bc;padding:4px;border-radius:5px}
+.tiles span{min-height:58px;display:grid;place-items:center;text-align:center;font-weight:700;font-size:14px;line-height:1.2;padding:6px;background:#fff;color:#5c695f;border-radius:2px}
+.tiles .a{background:radial-gradient(#ffd271,var(--lamp) 75%);color:#2b1a00}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:16px}
+.ctl div{display:flex;gap:6px}.ctl b{font-weight:700}
+.read{display:grid;grid-template-columns:repeat(3,auto);gap:14px;margin:16px 0 0}.read div{display:flex;flex-direction:column-reverse}.read dt{font-size:14px;color:var(--soft)}.read dd{margin:0;font-weight:800;font-size:clamp(19px,2.3vw,29px);font-variant-numeric:tabular-nums}
+.board svg{margin-top:12px}.cases{display:flex;flex-wrap:wrap;gap:6px}.cases button{padding:0 14px}#net text{font-size:16px}#net .over{fill:#a83200;font-weight:700}.al{fill:#a85a00!important;font-weight:700}
+.proj{background:var(--panel);border:0;border-radius:14px;padding:clamp(20px,3vw,40px);margin-top:20px;box-shadow:inset 0 0 0 1px var(--line)}
+#projects{padding-top:clamp(28px,3vw,44px)}#projects .filter+.proj{margin-top:24px}
+#dispatch{scroll-margin-top:10px}.led.lit{fill:var(--lamp);stroke:#a86400}
+.tint{background:var(--panel)}#skills{background:var(--bg)}.skills>div{border-top:2px solid var(--ink);padding-top:14px}
+@media(max-width:600px){.proj{margin-inline:-6px}.board svg text{font-size:21px}#net text{font-size:18px}#car svg text{font-size:16px}}
+</style>
+</head>
+<body>
+
+<header>
+<nav aria-label="Main"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<div class="hero"><div><h1>Everett Morats</h1><p>I’m an electrical engineering senior at NC State, also pursuing a master’s in Electric Power Systems Engineering. I work on power systems, power electronics and controls.</p><p>I’m currently a DC energy systems and power electronics engineering intern at Schneider Electric, after two summers in nuclear power at Duke Energy and Framatome.</p></div>
+</div>
+</header>
+
+<main>
+<section class="band" id="projects"><div class="in">
+<h2>Projects</h2>
+<div class="filter" role="group" aria-label="Filter projects"><button id="f-all" data-f="" aria-pressed="true">All</button><button id="f-school" data-f="school" aria-pressed="false">School</button><button id="f-personal" data-f="personal" aria-pressed="false">Personal</button></div>
+
+<article class="proj" data-k="school" id="flyback">
+<div class="full"><h3>A 5 kW power converter that holds 800 volts when the load jumps</h3><p class="meta">Power Electronics (graduate course), fall 2026. Individual design, simulated in PLECS.</p>
+<figure class="gap"><img src="img/plecs-model.png" alt="PLECS schematic of the flyback converter: DC source, clamp circuit, silicon carbide MOSFET, transformer with leakage, copper and core loss elements, output diode, output capacitor and a switched load. The MOSFET and both diodes sit on heat sinks."><figcaption>My PLECS model of the power stage, with the transformer’s losses and a heat sink on each switching device. I’ve hidden the measurement wiring here so the circuit is easier to read. Click or tap to enlarge.</figcaption></figure></div>
+<div class="text">
+<dl class="big"><div><dt>AC in</dt><dd>480 V</dd></div><div><dt>DC out</dt><dd>800 V</dd></div><div><dt>Weighted efficiency</dt><dd>92.32%</dd></div></dl>
+<p>I designed a flyback converter from hand calculations through component selection, then built the controller that regulates it.</p>
+<p><strong>Too big.</strong> My first transformer would have needed a 22 cm³ air gap to keep current flowing at loads that barely count toward the efficiency score. Designing for half load and up cut the magnetizing inductance to a fifth, for a 3% rise in primary current.</p>
+<p><strong>Then not efficient enough.</strong> Adding realistic leakage inductance exposed a voltage spike that would destroy the switch. The clamp that absorbs it brought efficiency to 91.94%, just under the 92% requirement. Raising the clamp voltage passed it, on a 3.3 kV silicon carbide switch that kept its safety margin.</p>
+<p><strong>When the simulation disagreed.</strong> PLECS first showed the clamp burning 588 W, four times my hand calculation of 147 W. The time step was too coarse to catch the clamp diode turning on. I fixed that, retuned the duty cycle, and the two came much closer.</p>
+<p><strong>Closing the loop.</strong> I derived the converter’s small-signal model, drew its Bode plots by hand, and designed a PID compensator with a 2 kHz crossover and 55 degrees of phase margin. When load steps between 60% and 100%, the output stays within 1.5% of 800 V.</p>
+<p><strong>What I’d change.</strong> The clamp burns about 132 W at full load, the largest single loss. A regenerative clamp would return that energy instead.</p></div>
+<div class="stack"><figure class="fig"><h4>Efficiency peaks at 93.1% near three-quarter load</h4><svg id="eff" role="img" aria-label="Calculated efficiency by load: 84.56% at 10% load, 89.52% at 20%, 91.31% at 30%, 92.85% at 50%, 93.14% at 75%, 92.94% at 100%"></svg><figcaption id="effnote" aria-live="polite">Calculated for the final design. Point at or tap the chart for each value.</figcaption></figure>
+<figure class="fig"><h4>How far the output moves when load jumps to full</h4><div id="steps"></div><figcaption>Simulated lowest and highest output voltage as load switches between each level and 100%. The shaded area is the allowed range, 640 to 960 V. Only the swing from 10% load leaves it.</figcaption></figure></div>
+<div class="full"><h4>From my design notebook</h4><div class="pages"><figure><img src="img/flyback-redesign.jpg" loading="lazy" alt="Handwritten page titled Magnetizing Inductance Too Large, reworking the value from 1.93 millihenries to 386 microhenries"><figcaption>Catching the oversized transformer and reworking it, from 1.93 mH to 386 µH.</figcaption></figure><figure><img src="img/flyback-bode-before.jpg" loading="lazy" alt="Hand-drawn Bode plots of the converter without a controller, with a phase margin of about minus 80 degrees"><figcaption>Before the controller: about −80° of phase margin, so the feedback loop would be unstable.</figcaption></figure><figure><img src="img/flyback-bode-after.jpg" loading="lazy" alt="Hand-drawn Bode plots with the compensator added, crossing over at 2 kilohertz with about 55 degrees of phase margin"><figcaption>After: the loop crosses over at 2 kHz with about 55° of margin.</figcaption></figure></div></div>
+</article>
+
+<article class="proj" data-k="school" id="dispatch">
+<div class="text"><div><h3>Cutting a grid’s daily cost by about a third with economic dispatch</h3><p class="meta">Power System Analysis, fall 2026. Team of three, MATLAB and Siemens PSS/E.</p></div>
+<p>We ran a 24-hour power flow on a five-bus system twice. First, every generator except the swing unit held a fixed output. Then we loaded the units cheapest first, hour by hour, and solved it again. The daily cost fell from $532,000 to $342,000.</p>
+<p><strong>What changed.</strong> The fixed schedule ran an $80/MWh diesel unit at 200 MW all day and pushed Buses 2 and 3 below the 0.95 per-unit voltage limit at peak. Dispatching by cost barely used the diesel and cleared every voltage violation.</p>
+<p><strong>The catch.</strong> In a few peak hours the dispatched case cost more. The fixed case had leaned on cheap hydro past its 300 MW line, spending the reserve meant for emergencies.</p></div>
+<div class="board"><h4>Switch the schedule and watch the alarms clear</h4><div class="tiles" id="tiles" aria-live="polite"><span>Bus 2 voltage low</span><span>Bus 3 voltage low</span><span>Line 3-4 near limit</span><span>Hydro reserve used</span><span>Diesel on all day</span><span>High losses</span></div>
+<svg viewBox="0 0 480 190" role="img" aria-label="Five-bus grid: bus 1 joins buses 2, 4 and 5; bus 2 joins 3; bus 3 joins 4; bus 4 joins 5"><path d="M225 34 90 84M225 34 345 156M225 34 400 84M90 84V156M90 156H345M400 84 345 156" stroke="var(--mute)" stroke-width="4" fill="none"/><path d="M185 34H265M50 84H130M360 84H440M50 156H130M305 156H385" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/><g font-size="15" text-anchor="middle"><text x="225" y="18">Bus 1: coal, combined cycle</text><text x="50" y="68" id="b2">Bus 2</text><text x="478" y="56" text-anchor="end">Bus 5: diesel</text><text x="90" y="182" id="b3">Bus 3: gas</text><text x="345" y="182">Bus 4: hydro (swing)</text></g></svg>
+<div class="ctl"><b>Schedule</b><div role="group" aria-label="Generation schedule"><button id="g0" aria-pressed="true">Fixed</button><button id="g1" aria-pressed="false">By cost</button></div></div>
+<dl class="read"><div><dt>Cost per day</dt><dd id="r0"></dd></div><div><dt>Losses</dt><dd id="r1"></dd></div><div><dt>Lowest voltage</dt><dd id="r2"></dd></div></dl></div>
+</article>
+
+<article class="proj" data-k="school" id="ninebus">
+<div class="full"><h3>Keeping a nine-bus grid within its limits</h3><p class="meta">Power System Operation and Control (graduate course), fall 2026. Individual project, Siemens PSS/E and MATLAB.</p>
+<h4 class="gap">My PSS/E model, before and after the fix</h4><div class="pair"><figure><img src="img/psse-before.png" loading="lazy" alt="PSS/E one-line diagram of the nine-bus system after economic dispatch. Line 4 to 8 is at 238 percent, line 6 to 9 at 112 percent and the generator 3 transformer at 135 percent"><figcaption>Cheapest dispatch: two lines and a transformer are overloaded.</figcaption></figure><figure><img src="img/psse-after.png" loading="lazy" alt="PSS/E one-line diagram after the fix. The highest line and transformer loadings are 97 percent"><figcaption>After the fix: every line and transformer is within its rating.</figcaption></figure></div><p class="note">Click or tap an image to enlarge it. The percentages beside the generators use PSS/E’s default 100 MVA machine base, so they aren’t overloads.</p></div>
+<div class="text"><p>I built a nine-bus grid in PSS/E from tables of line, transformer and generator data. Then I stressed it two ways: by losing a line, and by running it as cheaply as possible.</p>
+<p><strong>Losing a line.</strong> With the line between Buses 5 and 7 out, its power had to go around. Three other lines overloaded, and Bus 5 fell to 0.896 per unit against a 0.95 minimum.</p>
+<p><strong>Checking the software.</strong> I wrote a MATLAB program that takes the case data exported from PSS/E, calculates the flow on every line and lists each violation. It flagged the same problems as PSS/E’s own limit report.</p>
+<p><strong>Cheap, but not safe.</strong> Economic dispatch ran the two cheapest generators at full output. That pushed one line to 238% of its rating and overloaded another line and a transformer.</p>
+<p><strong>The fix.</strong> I raised the generator voltage setpoints to bring Bus 5 back up, then moved output to the more expensive generator in small steps until every overload cleared. Generator 3 is now capped at 145 MW by its transformer, so any growth in load has to come from the other two.</p></div>
+<div class="stack"><div class="board"><h4>Pick a case to see what overloads</h4>
+<div class="cases" role="group" aria-label="Operating case" id="cases"></div>
+<svg id="net" viewBox="0 28 480 320" role="img" aria-label="Nine-bus grid. Generator 1 feeds bus 4, generator 2 feeds bus 7 and generator 3 feeds bus 9. Lines join buses 4-5, 4-6, 4-8, 5-7, 6-9, 7-8 and 8-9."></svg>
+<p class="note" id="netnote" aria-live="polite"></p><p class="note">A simplified redraw of my PSS/E results.</p></div>
+<figure><img src="img/psse-limits.png" loading="lazy" alt="PSS/E subsystem loading check listing three overloads: bus 3 to 9 at 135.2 percent, bus 4 to 8 at 238.3 percent and bus 6 to 9 at 112.4 percent"><figcaption>PSS/E’s limit report for the cheapest dispatch.</figcaption></figure></div>
+</article>
+
+<article class="proj" data-k="school" id="car">
+<div class="full"><h3>A Wi-Fi controlled car that can follow a line</h3><p class="meta">Embedded Systems, fall 2025. Team of five, C on a TI MSP430.</p>
+<div class="pages gap"><figure><img src="img/car-side.jpg" loading="lazy" alt="Side view of the car: a black base with large black wheels, a caster at the back, a stack of red circuit boards and a small blue flag"><figcaption>The assembled car, with the boards stacked over the driven wheels and a caster at the back.</figcaption></figure><figure><img src="img/car-top.jpg" loading="lazy" alt="Top view of the car, showing the red display board and the wiring to both motors"><figcaption>From above: the display board and the wiring to both motors.</figcaption></figure><figure><img src="img/car-wifi.jpg" loading="lazy" alt="The car on a workbench with a Wi-Fi module plugged in upright and a network name and address on its screen"><figcaption>On the bench with the Wi-Fi module fitted and a network address on the screen.</figcaption></figure></div></div>
+<div class="text"><p>We built the car in stages over a semester, adding hardware and the code to run it each time: power and display, motors, reverse, line sensors, then serial and wireless control.</p>
+<p><strong>Finding the line.</strong> An infrared emitter shines at the floor and two detectors measure what bounces back. The sensor value is about 220 over white and 710 over black. The car drives until it meets a black circle, turns onto it, and steers by comparing the left and right readings.</p>
+<p><strong>Protecting the hardware.</strong> Driving a wheel forward and in reverse at once would short the motor board. We checked the control signals with a logic analyzer before connecting the motors, and the code stops both wheels if it ever sees that conflict.</p>
+<p><strong>Talking to it.</strong> Interrupts and ring buffers handle the serial link. In testing, every command came back intact at both speeds we ran.</p>
+<p><strong>My part of the documentation.</strong> I wrote the test process: what to inspect before power is applied, where to probe, and the reading to expect, such as 3.30 to 3.36 V on the main supply rail.</p></div>
+<figure class="fig"><h4>How the pieces connect</h4><svg viewBox="0 0 400 290" role="img" aria-label="Block diagram: the Wi-Fi module, line sensors and battery supply feed the MSP430 microcontroller, which drives the motors and the LCD.">
+<g fill="none" stroke="var(--mute)" stroke-width="2"><path id="w" d="M122 44H150V126H160M122 145H160M122 246H150V164H160M240 130H264V80H278M240 160H264V210H278"/></g>
+<g fill="var(--ink)"><path d="M160 121l8 5-8 5zM160 140l8 5-8 5zM160 159l8 5-8 5zM278 75l8 5-8 5zM278 205l8 5-8 5z"/></g>
+<g fill="var(--bg)" stroke="var(--ink)" stroke-width="2"><rect x="4" y="16" width="118" height="56" rx="4"/><rect x="4" y="117" width="118" height="56" rx="4"/><rect x="4" y="218" width="118" height="56" rx="4"/><rect x="286" y="52" width="110" height="56" rx="4"/><rect x="286" y="182" width="110" height="56" rx="4"/></g>
+<rect x="168" y="96" width="76" height="98" rx="4" fill="var(--red)"/>
+<g font-size="15" text-anchor="middle"><text x="63" y="40">Wi-Fi module</text><text x="63" y="60" font-size="13">serial</text><text x="63" y="141">Line sensors</text><text x="63" y="161" font-size="13">ADC</text><text x="63" y="242">4 AA batteries</text><text x="63" y="262" font-size="13">3.3 V supply</text><text x="341" y="76">Motors</text><text x="341" y="96" font-size="13">timer PWM</text><text x="341" y="206">LCD</text><text x="341" y="226" font-size="13">status, menus</text><text x="206" y="150" style="fill:var(--bg);font-weight:600">MSP430</text></g></svg></figure>
+</article>
+
+<article class="proj" data-k="school" id="ramp">
+<div class="full"><h3>A light-up monster truck ramp, built from logic chips</h3><p class="meta">Fundamentals of Logic Design, spring 2025. Individual project.</p></div>
+<div class="full"><div class="shots"><img src="img/ramp-finished.jpg" alt="Finished blue cardboard ramp with a large white arrow painted up the middle"><img src="img/ramp-breadboard.jpg" alt="Breadboard with flip-flops, logic chips and jumper wires, next to a toy monster truck"><img src="img/ramp-wiring.jpg" alt="Wires running from the breadboard to LEDs on the inside of the ramp"><img src="img/ramp-sketch.jpg" alt="Hand-drawn notebook page with side and front views of the ramp"></div><p class="note">The painted ramp, the logic on a breadboard, wiring the LEDs through the shell, and the first notebook sketch.</p></div>
+<div class="text"><p>The brief asked for two state machines and six LEDs. I used 17, most of them set into a shoebox ramp like the bike ramps my dad and I used to make, with the whole circuit hidden underneath and one switch on the side.</p>
+<p><strong>No microcontroller.</strong> A 555 timer provides a one-second clock. Flip-flops hold the state, and gates I worked out with Karnaugh maps choose which lights come on.</p>
+<p><strong>The bug.</strong> The second state machine skipped states at random, even after a full rebuild. While probing it with an LED, I noticed the circuit worked whenever the LED sat on the clock line. A plain diode in the same spot fixed it.</p></div>
+<div class="fig"><h4>Try the arrow’s logic</h4><div class="demo"><svg viewBox="0 0 130 190" role="img" aria-label="Arrow with three groups of lights"><path d="M65 6 122 72H92V184H38V72H8Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><g id="leds"><circle class="led" cx="54" cy="164" r="7"/><circle class="led" cx="76" cy="164" r="7"/><circle class="led" cx="54" cy="116" r="7"/><circle class="led" cx="76" cy="116" r="7"/><circle class="led" cx="65" cy="32" r="7"/><circle class="led" cx="42" cy="60" r="7"/><circle class="led" cx="88" cy="60" r="7"/></g></svg>
+<div><button id="sw" role="switch" aria-checked="true">Switch: on</button><button id="clk">Pulse the clock</button><output id="st">State 00</output></div></div><p class="note">Runs the same next-state equations as the real circuit. The lights are grouped here as three banks.</p></div>
+</article>
+
+<article class="proj" data-k="personal" id="civic">
+<div class="full"><h3>Replacing the clutch in my 2003 Honda Civic</h3><p class="meta">Personal project.</p>
+<dl class="big gap"><div><dt>Quoted price</dt><dd>$1,900</dd></div><div><dt>What it cost me</dt><dd>$240</dd></div></dl>
+<div class="pages gap"><figure><img src="img/civic-transmission.jpg" loading="lazy" alt="Everett lying on a garage floor under the raised car with the transmission resting on their chest"><figcaption>Under the car with the transmission on my chest.</figcaption></figure><figure><img src="img/civic-clutch.jpg" loading="lazy" alt="The round clutch and toothed flywheel exposed on the end of the engine, seen from under the car"><figcaption>Seen from below with the transmission out: the clutch, bolted to the toothed flywheel.</figcaption></figure><figure><img src="img/civic.jpg" loading="lazy" alt="A dark blue Honda Civic with peeling paint on the hood, parked at night"><figcaption>The car itself, a 2003 Civic.</figcaption></figure></div></div>
+<div class="full"><p>I turned a job quoted at $1,900 into a $240 one by doing it myself. The clutch sits between the engine and the transmission, so reaching it meant raising the car, disconnecting the transmission and lowering it out from underneath. Then everything had to go back together.</p></div>
+</article>
+</div></section>
+
+<section class="band tint" id="experience"><div class="in">
+<h2>Experience</h2>
+<div class="job"><div><h4>Schneider Electric</h4><p class="meta">DC Energy Systems &amp; Power Electronics Engineering Intern<br>January 2027 to present</p></div><ul><li>Working in the applications lab at the Raleigh hub.</li></ul></div>
+<div class="job" id="framatome"><div><h4>Framatome</h4><p class="meta">Electrical and Controls Engineer<br>Installed Base Operations and Service<br>May to August 2026</p></div><ul><li>Designed and built an electrical test box that verifies whether each model of refueling bridge joystick is working properly.</li><li>Programmed a Siemens 1500 PLC in TIA Portal to track limit switches on mechanical testing equipment made for underwater use.</li><li>Analyzed and created electrical schematics to build cable databases and carry out boiling water reactor renovations.</li></ul></div>
+<div class="job"><div><h4>Duke Energy, Brunswick Nuclear Plant</h4><p class="meta">Electrical Engineer<br>Nuclear Maintenance and Support Team<br>May to August 2025</p></div><ul><li>Analyzed plant logic to calculate and present the costs and benefits of a proposed radiation safety project.</li><li>Supported an oil cooler replacement by updating schematics, issuing engineering changes, and resolving issues in the switch from mechanical to digital systems.</li><li>Worked within nuclear regulatory, safety and cybersecurity protocols.</li></ul></div>
+<div class="job"><div><h4>NC Department of Transportation</h4><p class="meta">Traffic Signaling Engineer Intern<br>May to August 2024</p></div><ul><li>Helped create and manage a GIS database of road signs to speed up their replacement.</li><li>Analyzed intersections with high accident density to improve safety.</li></ul></div>
+<div class="job"><div><h4>NC State University</h4><p class="meta">GPA 3.90 / 4.0</p></div><ul><li>B.S. Electrical Engineering, expected May 2027.</li><li>M.S. Electric Power Systems Engineering, expected May 2028.</li><li>Triathlon Club since 2023, including time as safety officer and coach. Raced IRONMAN 70.3 Eagleman and the USA Triathlon collegiate club nationals.</li></ul></div>
+</div></section>
+
+<section class="band" id="skills"><div class="in">
+<h2>Skills, and where I’ve used them</h2>
+<div class="skills">
+<div><h4>Power and simulation</h4><p>PLECS, Bode analysis and compensator design for the <a href="#flyback">power converter</a>. MATLAB and PSS/E for the <a href="#dispatch">five-bus</a> and <a href="#ninebus">nine-bus</a> studies.</p></div>
+<div><h4>Controls</h4><p>Siemens 1500 PLCs and TIA Portal at <a href="#framatome">Framatome</a>.</p></div>
+<div><h4>Programming</h4><p>C is my strongest language, used on the <a href="#car">MSP430 car</a>. Also Python and MATLAB.</p></div>
+<div><h4>Drafting</h4><p>AutoCAD, plus electrical schematics and engineering changes at two nuclear employers.</p></div>
+<div><h4>Bench work</h4><p>Soldering, oscilloscopes, multimeters and electromechanical troubleshooting.</p></div>
+<div><h4>Coursework</h4><p>Power System Operation and Control, Power Electronics, Power System Analysis, Electromechanical Energy Conversion, Control Systems, Embedded Systems.</p></div>
+</div></div></section>
+</main>
+
+<footer class="band" id="contact"><div class="in">
+<h2>Get in touch</h2>
+<div class="links"><a href="mailto:ermorats@ncsu.edu">ermorats@ncsu.edu</a><a href="https://www.linkedin.com/in/everett-morats-851956290">LinkedIn</a><span>Raleigh, NC</span></div>
+</div></footer>
+
+<dialog id="big" aria-label="Enlarged image"><button id="bigx">Close</button><img id="bigi" alt=""></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+// Project filter: to add a category, add a button with data-f and give projects the same data-k
+const fs=[...document.querySelectorAll('[data-f]')];
+fs.forEach(b=>b.onclick=()=>{fs.forEach(x=>x.setAttribute('aria-pressed',x===b));
+document.querySelectorAll('.proj').forEach(p=>p.hidden=!!b.dataset.f&&p.dataset.k!==b.dataset.f)});
+// A link to a project that is filtered out shows it again
+document.querySelectorAll('main a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{if($(a.hash.slice(1)).hidden)$('f-all').click()}));
+
+// Work images open larger
+document.querySelectorAll('.pages img,#ninebus img,#flyback .gap img').forEach(m=>{const b=document.createElement('button');b.className='zoom';b.setAttribute('aria-label','Enlarge: '+m.alt);m.replaceWith(b);b.append(m);
+b.onclick=()=>{$('bigi').src=m.src;$('bigi').alt=m.alt;$('big').classList.toggle('photo',!!b.closest('.pages.gap'));$('big').classList.toggle('tall',m.naturalHeight>m.naturalWidth);$('big').showModal()}});
+$('bigx').onclick=()=>$('big').close();$('big').onclick=e=>{if(e.target===$('big'))$('big').close()};
+
+// Five-bus panel: reported results for each schedule
+const set=m=>{$('g0').setAttribute('aria-pressed',!m);$('g1').setAttribute('aria-pressed',!!m);[...$('tiles').children].forEach(t=>t.classList.toggle('a',!m));['b2','b3'].forEach(i=>$(i).classList.toggle('al',!m));
+[['$532,000','$342,000'],['62 MWh','44 MWh'],['0.94 pu','0.97 pu']].forEach((v,i)=>$('r'+i).textContent=v[m])};
+$('g0').onclick=()=>set(0);$('g1').onclick=()=>set(1);set(0);
+
+// Nine-bus cases: loading in % of rating by branch, then Bus 5 voltage, generator MW and a summary
+const P={1:[34,70],4:[150,70],6:[270,70],9:[370,70],3:[446,70],5:[108,178],8:[310,178],7:[210,262],2:[210,326]},
+B=['1-4','4-5','4-6','4-8','5-7','6-9','7-8','8-9','2-7','3-9'],AT={'4-8':[264,112],'6-9':[320,50],'7-8':[300,240],'4-5':[166,148],'3-9':[408,50]},
+K=[['Normal',[85,39,41,62,55,59,58,42,55,57],'0.96',[271,163,85],'Every line is within its rating and every voltage is within limits.'],
+['Line 5-7 out',[92,100.2,27,165.6,null,77,109,39,55,59],'0.90',[274,163,85],'Three lines are over their ratings, and Bus 5 is below the 0.95 minimum.'],
+['Cheapest',[43,27,26,238,89,112,88,92,89,135],'0.94',[69,261,200],'Two lines and the transformer at generator 3 are overloaded, and Bus 5 is below 0.95.'],
+['Cheapest, fixed',[70,35,20,97,57,78,47,72,51,97],'0.97',[225,151,145],'No violations. Line 4-8 and the transformer at generator 3 are the tightest, both at 97%.']];
+$('cases').innerHTML=K.map((k,i)=>`<button id="c${i}">${k[0]}</button>`).join('');
+const x1=v=>v>100&&v<101?v:Math.round(v);
+const net=n=>{const [,l,v,g,t]=K[n];[...$('cases').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n));$('netnote').textContent=t;
+$('net').innerHTML=B.map((b,i)=>{const [p,q]=b.split('-').map(k=>P[k]),x=l[i],o=x>100;return `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${o?'#c2410c':'var(--mute)'}" stroke-width="${o?8:4}" ${x===null?'stroke-dasharray="3 9"':''}/>`}).join('')
++B.map((b,i)=>l[i]>96?`<text class="${l[i]>100?'over':''}" x="${AT[b][0]}" y="${AT[b][1]}" text-anchor="middle">${x1(l[i])}%</text>`:'').join('')
++Object.entries(P).map(([k,[x,y]])=>`${k<4?`<rect x="${x-17}" y="${y-17}" width="34" height="34" rx="4" fill="var(--ink)"/>`:`<circle cx="${x}" cy="${y}" r="17" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/>`}<text x="${x}" y="${y+6}" text-anchor="middle" style="font-weight:700${k<4?';fill:#fff':''}">${k}</text>`).join('')
++`<text x="${P[1][0]}" y="112" text-anchor="middle">${g[0]} MW</text><text x="236" y="332">${g[1]} MW</text><text x="${P[3][0]}" y="112" text-anchor="middle">${g[2]} MW</text><text x="82" y="184" text-anchor="end" class="${v<.95?'over':''}">${v} pu</text>`};
+[...$('cases').children].forEach((b,i)=>b.onclick=()=>net(i));net(1);
+
+// Efficiency chart
+const D=[[10,84.56],[20,89.52],[30,91.31],[50,92.85],[75,93.14],[100,92.94]],E=$('eff'),note=$('effnote'),base=note.textContent;let pick=-1;
+const draw=()=>{const w=E.clientWidth,h=270;if(!w)return;
+const x=v=>40+(v/100)*(w-62),y=v=>18+(95-v)/12*(h-66);
+E.setAttribute('viewBox',`0 0 ${w} ${h}`);
+E.innerHTML=[84,88,92].map(g=>`<line x1="40" x2="${w}" y1="${y(g)}" y2="${y(g)}" stroke="var(--line)"/><text x="0" y="${y(g)+5}" font-size="14">${g}%</text>`).join('')
++[10,30,50,75,100].map(t=>`<text x="${x(t)}" y="${h-26}" font-size="14" text-anchor="middle">${t}</text>`).join('')
++`<text x="${(w+40)/2}" y="${h-5}" font-size="14" text-anchor="middle">Load, % of 5 kW</text>`
++(pick>=0?`<line x1="${x(D[pick][0])}" x2="${x(D[pick][0])}" y1="10" y2="${h-46}" stroke="var(--mute)"/>`:'')
++`<polyline points="${D.map(d=>x(d[0])+','+y(d[1])).join(' ')}" fill="none" stroke="var(--red)" stroke-width="2" stroke-linejoin="round"/>`
++D.map((d,i)=>`<circle cx="${x(d[0])}" cy="${y(d[1])}" r="${i===pick?7:5}" fill="var(--red)" stroke="var(--tint)" stroke-width="2"/>`).join('')
++`<text x="${x(10)+12}" y="${y(84.56)+2}" font-size="15" font-weight="600">84.6%</text><text x="${x(75)}" y="${y(93.14)-12}" font-size="15" font-weight="600" text-anchor="middle">93.1%</text>`};
+const hit=e=>{const r=E.getBoundingClientRect(),v=(e.clientX-r.left-40)/(r.width-62)*100;
+pick=D.reduce((b,d,i)=>Math.abs(d[0]-v)<Math.abs(D[b][0]-v)?i:b,0);note.textContent=`At ${D[pick][0]}% load: ${D[pick][1]}% efficient.`;draw()};
+E.addEventListener('pointermove',hit);E.addEventListener('pointerdown',hit);E.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){pick=-1;note.textContent=base;draw()}});
+const ro=new ResizeObserver(draw);ro.observe(E);
+
+// Load steps
+const X=v=>(v-560)/440*100;
+$('steps').innerHTML=[[60,788,811],[30,694,856],[20,650,894],[10,595,942]].map(([l,a,b])=>`<div class="step"><span>From ${l}%</span><div class="lane"><u style="left:${X(640)}%;width:${X(960)-X(640)}%"></u><s style="left:${X(800)}%"></s><i style="left:${X(a)}%;width:${X(b)-X(a)}%"></i></div><span>${a} to ${b} V</span></div>`).join('');
+
+// Arrow state machine: Q1+ = S·(Q1 xor Q0), Q0+ = S·Q0'
+let q1=0,q0=0,s=1;const L=[...$('leds').children];
+const show=()=>{const n=q1*2+q0;L.forEach((c,i)=>c.classList.toggle('lit',n>(i<2?0:i<4?1:2)));$('st').textContent=`State ${q1}${q0}`};
+const tick=()=>{[q1,q0]=s?[q1^q0,1-q0]:[0,0];show()};
+$('sw').onclick=()=>{s=1-s;$('sw').setAttribute('aria-checked',!!s);$('sw').textContent='Switch: '+(s?'on':'off')};
+$('clk').onclick=tick;
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(tick,1000);
+show();
+}
+</script>
+</body>
+</html>
